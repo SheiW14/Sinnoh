@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es-AR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#102e3b"><title>Legend Worlds 0.2.1</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#102e3b"><title>Legend Worlds 0.2.2</title>
 <link rel="icon" href="data:,">
 <style>
 @font-face{font-family:DM;src:url(art/bf1b9b2053077000.woff)}
@@ -980,7 +980,7 @@ button.rescue .sub{color:#cfdcf5;font-size:12.5px;font-weight:500;margin-top:1px
 #dialogBody .die.e5{--a:#a9b8f2;--b:#4259b8;--c:#1c2766;--i:#fff4cf}
 </style></head>
 <body>
-<header><div class="brand"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21" stroke="#ffce70" stroke-width="2"/><path d="M6 26l12-14 5 5 5-10 14 19H6" fill="#ffcf6c"/><path d="M8 30h32q-17 23-32 0" fill="#fff7e6"/><circle cx="24" cy="28" r="7" stroke="#0b2936" stroke-width="4" fill="#fff7e6"/></svg><span class="marca">Legend Worlds <b>0.2.1</b></span></div><div class="grow"></div><div id="status" class="status homeStatus">3 a 9 jugadores</div><div class="flex tight" id="top"></div></header>
+<header><div class="brand"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21" stroke="#ffce70" stroke-width="2"/><path d="M6 26l12-14 5 5 5-10 14 19H6" fill="#ffcf6c"/><path d="M8 30h32q-17 23-32 0" fill="#fff7e6"/><circle cx="24" cy="28" r="7" stroke="#0b2936" stroke-width="4" fill="#fff7e6"/></svg><span class="marca">Legend Worlds <b>0.2.2</b></span></div><div class="grow"></div><div id="status" class="status homeStatus">3 a 9 jugadores</div><div class="flex tight" id="top"></div></header>
 <div id="game" class="new">
 <section id="sea">
 <canvas id="map" aria-label="Mapa de Sinnoh. Tocá una casilla para seleccionarla."></canvas>
@@ -2715,7 +2715,7 @@ function pintar(c,t,z,v){
 return {pintar,volver:()=>MOLDES.length=0}
 })()
 
-const SPR42={"shei":{"n":"Shei","chico":"art/c110963ee31e9492.webp","retrato":"art/83fc74a2cf2a3728.webp"},"danilo":{"n":"Danilo","chico":"art/b471db247eb465d2.webp","retrato":"art/95d9e35aea1242a3.webp"},"santutu":{"n":"Santutu","chico":"art/0c9e7671dd148255.webp","retrato":"art/56d451abe8a34fba.webp"},"tomiyasu":{"n":"Tomiyasu","chico":"art/93ab2b59b39a8efd.webp","retrato":"art/63cff3513ec67d10.webp"}}
+const SPR42={"shei":{"n":"Shei","chico":"art/c110963ee31e9492.webp","retrato":"art/83fc74a2cf2a3728.webp"},"danilo":{"n":"Danilo","chico":"art/b471db247eb465d2.webp","retrato":"art/95d9e35aea1242a3.webp"},"santutu":{"n":"Santutu","chico":"art/0c9e7671dd148255.webp","retrato":"art/56d451abe8a34fba.webp"},"tomiyasu":{"n":"Tomiyasu","chico":"art/93ab2b59b39a8efd.webp","retrato":"art/63cff3513ec67d10.webp"},"red": {"n": "Red", "chico": "art/b3a0ea38be07b11f.webp", "retrato": "art/f15abd00365cb748.webp", "ia": 1}, "blue": {"n": "Blue", "chico": "art/2fb2248958b26b41.webp", "retrato": "art/70ae185f0dffa559.webp", "ia": 1}, "brendan": {"n": "Brendan", "chico": "art/71faf3f2300ac603.webp", "retrato": "art/306a422ff68a302b.webp", "ia": 1}, "steven": {"n": "Steven", "chico": "art/50d852eb84c7eb16.webp", "retrato": "art/39faa8a66ddfd496.webp", "ia": 1, "e": 1.3}, "stone": {"n": "Sr. Stone", "chico": "art/6e70387ec4751038.webp", "retrato": "art/87a3d29c68f9b8c0.webp", "ia": 1, "e": 1.3}}
 // ---------------------------------------------------------------------------
 // 4.2 · fichas con los sprites de los jugadores. Solo dibujo: no toca reglas.
 // Cada persona guarda `fig`: el id de un personaje, '' para la ficha clásica, o nada (se decide por su nombre).
@@ -2726,14 +2726,22 @@ const Fichas=(()=>{
  for(const id of ids){img[id]=new Image();img[id].onload=()=>{sello='';repaint()};img[id].src=SPR42[id].chico;cara[id]=SPR42[id].retrato}
  let sello='',dir=0,paso=0
  const valida=f=>f===undefined||f===''||ids.includes(f)
- const porNombre=n=>{const q=String(n||'').trim().toLowerCase().split(/\s+/)[0];return ids.find(id=>id===q)||''}
- // Un personaje por persona. Primero lo que eligieron, después los que se llaman así. La IA usa la clásica.
+ const porNombre=n=>{const q=String(n||'').trim().toLowerCase().split(/\s+/)[0];return ids.find(id=>id===q||SPR42[id].n.toLowerCase()===String(n||'').trim().toLowerCase())||''}
+ // Un personaje por persona. Primero lo que eligieron, después los que se llaman así.
  function figuras(l){const r=l.map(()=>''),uso=new Set()
   l.forEach((p,i)=>{if(!p.ai&&p.fig&&ids.includes(p.fig)&&!uso.has(p.fig)){r[i]=p.fig;uso.add(p.fig)}})
   l.forEach((p,i)=>{if(p.ai||p.fig!==undefined)return;const f=porNombre(p.name);if(f&&!uso.has(f)){r[i]=f;uso.add(f)}})
   return r}
+ const deIA=ids.filter(id=>SPR42[id].ia)
+ function mesa(l){const r=figuras(l),toma=(i,f)=>{if(f&&!r.includes(f))r[i]=f}
+  l.forEach((p,i)=>{if(p.ai)toma(i,deIA.find(f=>f===porNombre(p.name)))})
+  l.forEach((p,i)=>{if(p.ai&&!r[i])toma(i,deIA.find(f=>!r.includes(f)))})
+  return r}
+ // Nombres para la IA: nunca el de un personaje que ya eligió una persona.
+ const nombresIA=l=>{const uso=figuras(l).filter(Boolean),n=l.map(p=>String(p.name||'').trim());return aiNames.filter(x=>!n.includes(x)&&!uso.includes(porNombre(x)))}
+ function renombrar(l){const uso=figuras(l);for(const p of l)if(p.ai&&porNombre(p.name)&&uso.includes(porNombre(p.name)))p.name=nombresIA(l)[0]||p.name}
  const lista=()=>!setupView()?G.ps:net.code&&net.room?net.room.seats:setup.slice(0,setupN).map((p,i)=>({...p,ai:isBot(i)?1:0}))
- const todas=()=>figuras(lista())
+ const todas=()=>mesa(lista())
  const de=n=>todas()[n]||''
  // px: tamaño en pantalla de cada píxel del sprite, siempre entero para que no se deforme
  const pixel=(s,r)=>Math.max(1,Math.round(1.3*r),Math.round(2.15*s*r))
@@ -2745,7 +2753,7 @@ const Fichas=(()=>{
   c.fillStyle='#06182455';c.beginPath();c.ellipse(x,y+g+px*1.5,a*1.12,b*1.15,0,0,7);c.fill()
   c.beginPath();c.ellipse(x,y+g,a,b,0,0,7);c.rect(x-a,y,a*2,g);c.fillStyle=colors[v];c.fill();c.fillStyle='#0a1c2a66';c.fill()
   c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fillStyle=colors[v];c.fill();c.lineWidth=px*(act?1.4:.8);c.strokeStyle=act?'#ffe185':'#fffdf2';c.stroke()
-  c.imageSmoothingEnabled=false;if(img[id].naturalWidth)c.drawImage(img[id],f*AN,d*AL,AN,AL,x-13*px,y-29*px,AN*px,AL*px);c.imageSmoothingEnabled=true
+  c.imageSmoothingEnabled=false;if(img[id].naturalWidth){const q=Math.max(px,Math.round(px*(SPR42[id].e||1)));c.drawImage(img[id],f*AN,d*AL,AN,AL,x-13*q,y+2*px-31*q,AN*q,AL*q)};c.imageSmoothingEnabled=true
   const R=px*3.4,X=x+px*9.5,Y=y+px*2.1;c.beginPath();c.arc(X,Y,R,0,7);c.fillStyle='#0d3044';c.fill();c.lineWidth=px*.5;c.strokeStyle='#fffdf2';c.stroke()
   c.font=R*1.5+'px Bar';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(n,X,Y+R*.08);medallero(c,x-px*9.5,Y,R,med);c.restore()}
  function peon(c,x,y,r0,v,n,s,act,med=0){
@@ -2780,8 +2788,8 @@ const Fichas=(()=>{
  // Si no eligió, la ficha marcada sigue al nombre que va escribiendo.
  function seguir(campo,fig){if(fig===undefined)campo.addEventListener('input',()=>{const f=porNombre(campo.value),b=[...document.querySelectorAll('.pick42 button')],ok=b.some(e=>e.dataset.fig===f&&!e.disabled)?f:'';for(const e of b){const on=e.dataset.fig===ok;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)}})}
  const volver=()=>sello=''
- const insignia=(p,i,h)=>{const l=lista(),id=l[i]?figuras(l)[i]:'';return id?'<span class="number cara42" role="img" aria-label="'+SPR42[id].n+', '+(i+1)+'" style="--p:'+colors[p.v]+';background-image:url('+cara[id]+')"></span>':h}
- return {volver,medallero,ids,valida,figuras,todas,de,pixel,grupo,peon,andar,lugar,elegir,seguir,insignia,gorra}
+ const insignia=(p,i,h)=>{const l=lista(),id=l[i]?mesa(l)[i]:'';return id?'<span class="number cara42" role="img" aria-label="'+SPR42[id].n+', '+(i+1)+'" style="--p:'+colors[p.v]+';background-image:url('+cara[id]+')"></span>':h}
+ return {mesa,nombresIA,renombrar,volver,medallero,ids,valida,figuras,todas,de,pixel,grupo,peon,andar,lugar,elegir,seguir,insignia,gorra}
 })()
 
 // Los 18 ataques, uno por tipo. Cada uno es una función del tiempo: no guarda nada, así se puede saltear, repetir o ver igual en todas las pantallas.
@@ -3657,7 +3665,7 @@ function help(){
  fold('Duelo de cartas','La carta con borde dorado es la que actúa. Tocá una carta para ampliarla. Los dados marfil muestran 1 por golpe, los rojos muestran 2 por crítico y los violetas muestran el símbolo. Los efectos y el tipo pueden cambiar el total. Si tenés a Dialga, podés repetir dados antes de confirmar. En Paso a paso elegís cuándo seguir. En Ágil podés adelantar la animación.')+
  fold('Novedades de esta edición',stack('<p><b>Buscar un aliado</b> marca el encuentro más accesible. Tocá <b>Ir y buscar</b> para moverte y comprometerte a combatir, o <b>Solo mover</b> para explorar.</p><p>Cuando haya dos rutas, Directa evita fichas intermedias e Investigar se detiene para revelarlas. El indicador de la casilla muestra la recompensa. Tocá el resumen para consultar el detalle.</p><p>En combate, <b>Ágil</b> resuelve solo lo obligatorio. Tocá el ritmo para confirmar cada paso. Siempre elegís a tu aliado si hay varios aptos. Revisá los dados en el registro.</p><p>La vista Mapa conserva tu encuentro. Para volver a la partida, usá el botón inferior.</p>'))+
  title('Tu primer turno')+'<p>Elegí <b>Ficha cercana</b> y después <b>Mover y revelar</b>. Al pisarla, se da vuelta sola. Los premios se suman al instante. Los campamentos permanecen en el tablero.</p>'+'<p>1. Abrí <b>Mochila</b> y fabricá una Poké Ball con un bonguri rojo.</p><p>2. Tocá un árbol con cara verde y confirmá el recorrido. También podés buscarlo en <b>Destinos</b>.</p><p>3. Buscá un rival, elegí tu aliado y tirá los dados. Cuando puedas actuar, atacá o usá una Ball. Si ganás, recibís bonguris y puntos de viaje.</p>'+
- fold('Tu ficha','Al armar la partida, tocá tu lugar y elegí a Shei, Danilo, Santutu, Tomiyasu o la ficha clásica. Si te llamás como uno de ellos, ya viene elegido. Cada personaje lo usa una sola persona. El número dorado es la cantidad de medallas.')+
+ fold('Tu ficha','Al armar la partida, tocá tu lugar y elegí un personaje o la ficha clásica: Shei, Danilo, Santutu, Tomiyasu, Red, Blue, Brendan, Steven o Sr. Stone. Si te llamás como uno de ellos, ya viene elegido. Cada personaje lo usa una sola persona. Los rivales con IA usan los cinco últimos que queden libres; si no alcanzan, la ficha clásica. Sprites de Brendan: hyo-oppa. Hojas de Red y Blue: ChrisX698. El número dorado es la cantidad de medallas.')+
  fold('Entre todos','<p><b>Pasos:</b> cada '+PASOS_CADA+' medallas sumás 1 paso por turno.</p><p><b>Posiciones:</b> tocá la estrella de arriba para ver las medallas y los puntos de cada persona.</p><p><b>Negociación:</b> en las rondas 5, 15, 25 y así. Todos pueden cambiar Pokémon, objetos, bonguris, Balls y puntos con cualquiera. Los dos tienen que aceptar. La fase cierra cuando todos tocaron Listo.</p><p><b>Combate fortuito:</b> cada '+FORTUITO.cada+' rondas. Una persona al azar reta a alguien o hace pelear a otras dos. Quien gana recibe '+FORTUITO.puntos+' puntos. Los equipos pelean curados y después quedan como estaban.</p>')+
  fold('Mapa y movimiento','Arrastrá el mapa y ampliá con dos dedos o con + y −. El contorno amarillo delimita tu alcance. Tocá una casilla para ver la ruta y confirmá con el botón de movimiento o tocando el destino otra vez. Las escaleras muestran por dónde se sube y se baja. Los paredones con cornisa no se pueden cruzar. Los números indican alturas. La ruta se detiene ante la primera ficha. Usá Ficha cercana para seleccionar una. Podés consultar el premio otra vez tocando tu peón.'+grid(join([29,45,73,37,7,9,47,84].map((n,i)=>block('flex',([7,9].includes(n)?piece('h'+n,'','thumb'):im(n))+sub(['Débil · 3 opciones','Moderado · 2','Fuerte · 1','Arrecife','Lugar común','Especial','Santuario','Origen'][i]))))))+
  fold('Fichas del mapa',stack(join([['b0','Reservas','Tres rojos, azules o amarillos, dos rosas, verdes o blancos, o un negro.'],['camp','Campamento','Curá a tu equipo y comerciá. Queda en el mapa para todos.'],['star','Estrella fugaz','Robá dos cartas de Destino. Cada cuatro estrellas, todos roban una extra por turno.'],['a6','Reliquia','Suma 2 dados a dos tipos de ataque y permite buscar al legendario de su santuario.'],['alpha','Alfa','Combate obligatorio, salvo si usaste guiso picante. El Alfa suma 4 PS y se captura con 6 o más.']].map(([k,s,d])=>block('flex',piece(k,'','thumb')+block('grow',bold(s)+sub(d)))))))+
@@ -5902,7 +5910,7 @@ const notesBtn=()=>btn(icon('notes')+'<span class="label">Notas</span>',()=>note
 // La IA usa las mismas funciones de reglas que una persona. No mira fichas
 // tapadas, mazos ni manos ajenas, y sus dados salen del mismo die().
 // ---------------------------------------------------------------------------
-const aiLevels=['','Fácil','Normal','Difícil'],aiNames=['Cintia','Israel','Maya','Roco','Gardenia','Brega','Lectro','Inverna','Mananti']
+const aiLevels=['','Fácil','Normal','Difícil'],aiNames=['Red','Blue','Brendan','Steven','Sr. Stone','Cintia','Israel','Maya','Roco','Gardenia','Brega','Lectro','Inverna','Mananti']
 const aiHints=['','Improvisa ataques y se arriesga de más.','Entrena, junta equipo y pelea cuando le conviene.','Calcula cada combate, compra objetos y usa sus cartas de Destino.']
 let aiPace=preference('aipace','fast'),aiTimer=0,aiSim=false,aiMemo={},aiGuard=[0,0]
 const people=()=>G?G.ps.filter(p=>!p.ai).length:0,hasAI=()=>!!G?.ps.some(p=>p.ai)
@@ -6301,7 +6309,7 @@ function setParty(h,b){
  setup=[...others.slice(0,b),...hs,...others.slice(b)];setupBots=b;setupN=h+b;focusSetup=b;render()
 }
 const isBot=i=>i<setupBots
-function botNames(cfg){const used=cfg.map(p=>p.name.trim()).filter(Boolean),free=aiNames.filter(n=>!used.includes(n));return cfg.map(p=>p.ai&&!p.name.trim()?{...p,name:free.shift()}:p)}
+function botNames(cfg){const free=Fichas.nombresIA(cfg);return cfg.map(p=>p.ai&&!p.name.trim()?{...p,name:free.shift()}:p)}
 const setupCfg=()=>botNames(setup.slice(0,setupN).map((p,i)=>({...p,name:p.name.trim()||(isBot(i)?'':'Jugador '+(i-setupBots+1)),ai:isBot(i)?aiLevel:0})))
 const seatLabel=i=>isBot(i)?setupCfg()[i].name:setup[i].name||'Jugador '+(i-setupBots+1)
 const levelSeg=(now,fn)=>block('seg',join([1,2,3].map(k=>btn(aiLevels[k],()=>fn(k),now===k?'on':''))))
@@ -6314,8 +6322,8 @@ function modeUI(){
  (b?row(bold('Dificultad'),'')+levelSeg(aiLevel,k=>{aiLevel=k;remember('ailevel',k);render(false)})+sub(aiHints[aiLevel]):'')
 }
 function addBot(){
- const r=net.room,v=range(9).find(v=>!r.seats.some(s=>s.v===v)),used=r.seats.map(s=>s.name)
- r.seats.push({id:net.id,name:aiNames.find(n=>!used.includes(n))||'IA',v,k:0,extra:true,ai:aiLevel});roomPush();mapSeats();render(false)
+ const r=net.room,v=range(9).find(v=>!r.seats.some(s=>s.v===v))
+ r.seats.push({id:net.id,name:Fichas.nombresIA(r.seats)[0]||'IA',v,k:0,extra:true,ai:aiLevel});roomPush();mapSeats();render(false)
 }
 
 // ---------------------------------------------------------------------------
@@ -7261,7 +7269,7 @@ function netPush(){
  if(s!==net.last){net.last=s;net.gRev++;net.gBy=net.id;put('g',gameMsg())}
  netSave()
 }
-function roomPush(){net.rRev++;net.rBy=net.id;put('r',roomMsg());netSave()}
+function roomPush(){if(net.room?.phase==='lobby')Fichas.renombrar(net.room.seats);net.rRev++;net.rBy=net.id;put('r',roomMsg());netSave()}
 
 function validRoom(r){
  return r&&['lobby','play','closed'].includes(r.phase)&&typeof r.host==='string'&&Number.isInteger(r.u)&&!!T[r.u]&&Array.isArray(r.seats)&&r.seats.length<=9&&
