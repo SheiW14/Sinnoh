@@ -1,13 +1,12 @@
-# Sinnoh · Aventura
+# Sinnoh · Aventura y Legend Worlds
 
-Juego de mesa por turnos para el navegador, solo o con amigos.
+Juegos de mesa por turnos para el navegador, solo o con amigos.
 
-**Jugar:** https://sheiw14.github.io/Sinnoh/
+- **Sinnoh Aventura 4.2.1:** https://sheiw14.github.io/Sinnoh/
+- **Legend Worlds 0.2.1:** https://sheiw14.github.io/Sinnoh/legend-worlds/
 
-Versión publicada: 4.2.1
+Para jugar online, una persona crea la sala y les pasa a los demás el link del botón **Invitar**. Todos tienen que usar el mismo juego y la misma versión.
 
-Para jugar online, una persona crea la sala y les pasa a los demás el link del botón **Invitar**. Todos tienen que usar la misma versión.
-
-`index.html` es el juego y `art/` tiene sus imágenes y fuentes. GitHub Pages publica esta carpeta tal cual.
+GitHub Pages publica esta carpeta tal cual: Sinnoh Aventura está en la raíz y Legend Worlds en `legend-worlds/`. Cada juego tiene su `index.html` y sus imágenes en `art/`. Los sprites de combate de Legend Worlds se cargan desde la rama `claude/project-thread-tnchdn`: no hay que borrarla.
 
 Proyecto de fans sin fines de lucro. Pokémon pertenece a Nintendo, Creatures y GAME FREAK.
